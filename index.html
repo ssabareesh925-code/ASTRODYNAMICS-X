@@ -1,0 +1,1189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASTRODYNAMICS X | OCTANE DEMONS</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #050812;
+    --panel: #0d1424;
+    --blue: #39bfff;
+    --gold: #f4c46a;
+    --cyan: #54f1ff;
+    --text: #f2f6ff;
+    --muted: #91a0b8;
+    --border: #26344b;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #080e1b;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--blue);
+}
+
+.team {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 15px 45px;
+    background:
+        radial-gradient(ellipse at center top,
+        #153c68 0%, #10172b 40%, #050812 85%);
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(42px, 9vw, 105px);
+    letter-spacing: 5px;
+    margin: 18px 0;
+    font-weight: 900;
+    background: linear-gradient(90deg,
+        white, var(--blue), var(--gold));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.tag {
+    display: inline-block;
+    margin-top: 22px;
+    border: 1px solid var(--blue);
+    padding: 10px 22px;
+    border-radius: 30px;
+    color: var(--blue);
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+main {
+    width: min(1450px, 94%);
+    margin: auto;
+}
+
+.panel {
+    background: linear-gradient(145deg,
+        #121c30, #0a101d);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 23px;
+    min-width: 0;
+    box-shadow: 0 10px 35px #0005;
+}
+
+h2 {
+    color: var(--blue);
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.status {
+    color: var(--cyan);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.dot {
+    display: inline-block;
+    height: 9px;
+    width: 9px;
+    background: var(--cyan);
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    background: #050b18;
+    border-radius: 12px;
+}
+
+.control {
+    margin: 22px 0;
+}
+
+.control label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.value {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+.actions, .tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+button {
+    background: #39bfff16;
+    border: 1px solid var(--blue);
+    color: var(--blue);
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover, button.active {
+    background: var(--blue);
+    color: #06101c;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.metric {
+    padding: 19px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.metric small {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.metric strong {
+    display: block;
+    font-size: clamp(22px, 3vw, 36px);
+    margin: 12px 0;
+    color: var(--blue);
+}
+
+.metric:nth-child(2) strong {
+    color: var(--gold);
+}
+
+.metric:nth-child(3) strong {
+    color: var(--cyan);
+}
+
+.section {
+    margin: 20px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.formula {
+    padding: 17px;
+    margin: 13px 0;
+    background: #060b16;
+    border-left: 3px solid var(--blue);
+    color: var(--gold);
+    border-radius: 7px;
+    font-family: Consolas, monospace;
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+th {
+    color: var(--gold);
+}
+
+td {
+    color: var(--muted);
+}
+
+.tabs {
+    margin: 0 0 15px;
+}
+
+footer {
+    margin-top: 40px;
+    padding: 32px 15px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    line-height: 2;
+}
+
+footer strong {
+    color: var(--gold);
+    letter-spacing: 4px;
+}
+
+@media(max-width:850px) {
+    .dashboard, .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:500px) {
+    .panel {
+        padding: 14px;
+    }
+
+    .metric {
+        padding: 12px;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">ASTRODYNAMICS X</div>
+    <div class="team">OCTANE DEMONS</div>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">ADVANCED SPACE MATHEMATICS</div>
+    <h1>ASTRODYNAMICS X</h1>
+    <div class="subtitle">
+        Orbital Mechanics & Mathematical Intelligence
+    </div>
+    <div class="tag">
+        UNIT 04 · INTEGRAL CALCULUS
+    </div>
+</section>
+
+<main>
+
+<section class="dashboard">
+
+    <div class="panel">
+        <h2>MISSION ORBITAL VISUALIZATION</h2>
+        <div class="status">
+            <span class="dot"></span>
+            <span id="status">MISSION ACTIVE</span>
+        </div>
+        <canvas id="space" width="1000" height="650"></canvas>
+        <p style="margin-top:12px">
+            Simplified two-body orbital simulation.
+            The spacecraft follows Newtonian gravitational motion.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h2>MISSION CONTROL</h2>
+
+        <div class="control">
+            <label>
+                Orbital Altitude
+                <span class="value" id="altVal">500 km</span>
+            </label>
+            <input type="range" id="altitude"
+                min="300" max="2000" value="500" step="50">
+        </div>
+
+        <div class="control">
+            <label>
+                Initial Velocity Factor
+                <span class="value" id="velVal">1.00</span>
+            </label>
+            <input type="range" id="velocity"
+                min="0.70" max="1.30" value="1"
+                step="0.01">
+        </div>
+
+        <div class="control">
+            <label>
+                Fuel Consumption Rate
+                <span class="value" id="fuelVal">0.5 kg/s</span>
+            </label>
+            <input type="range" id="fuel"
+                min="0.1" max="2" value="0.5" step="0.1">
+        </div>
+
+        <div class="control">
+            <label>
+                Simulation Speed
+                <span class="value" id="rateVal">1x</span>
+            </label>
+            <input type="range" id="rate"
+                min="1" max="10" value="3">
+        </div>
+
+        <div class="actions">
+            <button id="pause">Pause</button>
+            <button id="reset">Reset Mission</button>
+            <button id="demo">Demo Mission</button>
+        </div>
+
+        <p style="margin-top:18px">
+            Change orbital parameters to investigate
+            spacecraft motion and cumulative quantities.
+        </p>
+    </div>
+
+</section>
+
+<section class="metrics">
+
+    <div class="metric">
+        <small>ORBITAL SPEED</small>
+        <strong id="speed">0</strong>
+        <p>km/s</p>
+    </div>
+
+    <div class="metric">
+        <small>ALTITUDE</small>
+        <strong id="height">0</strong>
+        <p>km</p>
+    </div>
+
+    <div class="metric">
+        <small>TRAVELLED DISTANCE</small>
+        <strong id="distance">0</strong>
+        <p>km</p>
+    </div>
+
+    <div class="metric">
+        <small>FUEL CONSUMED</small>
+        <strong id="fuelUsed">0</strong>
+        <p>kg</p>
+    </div>
+
+</section>
+
+<section class="grid section">
+
+    <div class="panel">
+        <h2>INTEGRAL CALCULUS ENGINE</h2>
+
+        <p>Velocity integrated over time gives displacement:</p>
+
+        <div class="formula">
+            s(t) = ∫ v(t) dt
+        </div>
+
+        <p>Acceleration integrated over time gives velocity:</p>
+
+        <div class="formula">
+            v(t) = v₀ + ∫ a(t) dt
+        </div>
+
+        <p>Distance travelled from speed:</p>
+
+        <div class="formula">
+            D = ∫₀ᵀ |v(t)| dt
+        </div>
+
+        <p>Numerical integration uses the trapezoidal rule:</p>
+
+        <div class="formula">
+            I ≈ Σ [(fᵢ + fᵢ₊₁)/2] Δt
+        </div>
+
+        <div class="formula" id="mathLive">
+            Waiting for mission data...
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>ORBITAL MATHEMATICS</h2>
+
+        <p>Newton's gravitational parameter:</p>
+
+        <div class="formula">
+            μ = GM
+        </div>
+
+        <p>Circular orbital velocity:</p>
+
+        <div class="formula">
+            v = √(μ/r)
+        </div>
+
+        <p>Gravitational acceleration:</p>
+
+        <div class="formula">
+            a = -μr / |r|³
+        </div>
+
+        <p>Orbital period for a circular orbit:</p>
+
+        <div class="formula">
+            T = 2π√(r³/μ)
+        </div>
+
+        <div class="formula" id="orbitMath">
+            Orbital calculations initializing...
+        </div>
+    </div>
+
+</section>
+
+<section class="panel section">
+
+    <h2>MISSION DATA ANALYSIS</h2>
+
+    <div class="tabs">
+        <button class="active" data-graph="speed">
+            Speed vs Time
+        </button>
+        <button data-graph="altitude">
+            Altitude vs Time
+        </button>
+        <button data-graph="distance">
+            Distance vs Time
+        </button>
+    </div>
+
+    <canvas id="chart" width="1000" height="440"></canvas>
+
+    <p id="graphInfo" style="margin-top:12px">
+        Orbital speed variation throughout the mission.
+    </p>
+
+</section>
+
+<section class="grid section">
+
+    <div class="panel">
+        <h2>FUEL INTEGRATION ANALYSIS</h2>
+
+        <p>
+            Fuel consumption is modelled using a constant
+            hypothetical onboard consumption rate.
+        </p>
+
+        <div class="formula">
+            F(t) = ∫₀ᵗ q(τ) dτ
+        </div>
+
+        <div class="formula">
+            q = Constant fuel flow rate
+        </div>
+
+        <div class="formula">
+            F(t) = q × t
+        </div>
+
+        <div class="formula" id="fuelMath">
+            Fuel calculation initializing...
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>MISSION INSIGHTS</h2>
+
+        <div class="formula" id="insights">
+            Initializing mission analysis...
+        </div>
+
+        <p>
+            The simulation uses an idealized two-body model.
+            It does not include atmospheric drag, thrust,
+            solar radiation pressure or other perturbations.
+        </p>
+    </div>
+
+</section>
+
+<section class="panel section">
+
+    <h2>UNIT 4 — SYLLABUS APPLICATION</h2>
+
+    <table>
+        <tr>
+            <th>Mathematical concept</th>
+            <th>Space engineering application</th>
+        </tr>
+        <tr>
+            <td>Indefinite integration</td>
+            <td>Finding displacement from velocity</td>
+        </tr>
+        <tr>
+            <td>Definite integration</td>
+            <td>Calculating accumulated quantities</td>
+        </tr>
+        <tr>
+            <td>Area under a curve</td>
+            <td>Distance from speed-time data</td>
+        </tr>
+        <tr>
+            <td>Integration of acceleration</td>
+            <td>Change in spacecraft velocity</td>
+        </tr>
+        <tr>
+            <td>Numerical integration</td>
+            <td>Approximation of orbital motion</td>
+        </tr>
+        <tr>
+            <td>Integral applications</td>
+            <td>Cumulative fuel consumption</td>
+        </tr>
+    </table>
+
+</section>
+
+</main>
+
+<footer>
+    <strong>OCTANE DEMONS</strong><br>
+    ASTRODYNAMICS X — Orbital Mathematics Intelligence<br>
+    U23MA102 · Calculus for Engineers<br>
+    Nehru Institute of Technology<br>
+    B.Tech Information Technology<br>
+    Designed & Developed by Sabarish P
+</footer>
+
+<script>
+
+// =====================================
+// ASTRODYNAMICS X - MATHEMATICAL ENGINE
+// =====================================
+
+const $ = id => document.getElementById(id);
+
+const space = $("space");
+const ctx = space.getContext("2d");
+
+const chart = $("chart");
+const g = chart.getContext("2d");
+
+const MU = 398600.4418;
+const EARTH = 6371;
+
+let running = true;
+let elapsed = 0;
+let previous = 0;
+let graphMode = "speed";
+
+let state = {};
+let history = [];
+let distanceTravelled = 0;
+let fuelConsumed = 0;
+let accumulator = 0;
+
+let config = {
+    altitude: 500,
+    factor: 1,
+    fuel: 0.5,
+    rate: 3
+};
+
+function initialState() {
+    const r = EARTH + config.altitude;
+    const v = Math.sqrt(MU / r) * config.factor;
+
+    state = {
+        x: r,
+        y: 0,
+        vx: 0,
+        vy: v
+    };
+
+    elapsed = 0;
+    distanceTravelled = 0;
+    fuelConsumed = 0;
+    accumulator = 0;
+    history = [];
+
+    record();
+}
+
+function acceleration(x, y) {
+    const r = Math.sqrt(x*x + y*y);
+    const factor = -MU / (r*r*r);
+
+    return {
+        x: factor*x,
+        y: factor*y
+    };
+}
+
+function derivative(s) {
+    const a = acceleration(s.x, s.y);
+
+    return {
+        x: s.vx,
+        y: s.vy,
+        vx: a.x,
+        vy: a.y
+    };
+}
+
+function add(s, k, scale) {
+    return {
+        x: s.x + k.x*scale,
+        y: s.y + k.y*scale,
+        vx: s.vx + k.vx*scale,
+        vy: s.vy + k.vy*scale
+    };
+}
+
+// Fourth-order Runge-Kutta integration
+function integrate(dt) {
+    const k1 = derivative(state);
+    const k2 = derivative(add(state, k1, dt/2));
+    const k3 = derivative(add(state, k2, dt/2));
+    const k4 = derivative(add(state, k3, dt));
+
+    const oldSpeed = Math.hypot(state.vx, state.vy);
+
+    state = {
+        x: state.x + dt/6 *
+            (k1.x + 2*k2.x + 2*k3.x + k4.x),
+
+        y: state.y + dt/6 *
+            (k1.y + 2*k2.y + 2*k3.y + k4.y),
+
+        vx: state.vx + dt/6 *
+            (k1.vx + 2*k2.vx + 2*k3.vx + k4.vx),
+
+        vy: state.vy + dt/6 *
+            (k1.vy + 2*k2.vy + 2*k3.vy + k4.vy)
+    };
+
+    const newSpeed = Math.hypot(state.vx, state.vy);
+
+    // Trapezoidal integration of speed
+    distanceTravelled +=
+        (oldSpeed + newSpeed)/2 * dt;
+
+    // Trapezoidal integration of constant fuel flow
+    fuelConsumed += config.fuel * dt;
+
+    elapsed += dt;
+}
+
+function record() {
+    const radius = Math.hypot(state.x, state.y);
+
+    history.push({
+        t: elapsed,
+        speed: Math.hypot(state.vx, state.vy),
+        altitude: radius - EARTH,
+        distance: distanceTravelled
+    });
+
+    if(history.length > 1500) {
+        history.shift();
+    }
+}
+
+function configure() {
+    config.altitude = Number($("altitude").value);
+    config.factor = Number($("velocity").value);
+    config.fuel = Number($("fuel").value);
+    config.rate = Number($("rate").value);
+
+    $("altVal").textContent = config.altitude + " km";
+    $("velVal").textContent = config.factor.toFixed(2);
+    $("fuelVal").textContent = config.fuel.toFixed(1) + " kg/s";
+    $("rateVal").textContent = config.rate + "x";
+
+    initialState();
+    running = true;
+    updateStatus();
+    updateAll();
+}
+
+function orbitalPeriod() {
+    const r = EARTH + config.altitude;
+
+    return 2*Math.PI*Math.sqrt(
+        Math.pow(r,3)/MU
+    );
+}
+
+function updateStatus() {
+    $("pause").textContent = running ? "Pause" : "Resume";
+
+    $("status").textContent =
+        running ? "MISSION ACTIVE" : "MISSION PAUSED";
+}
+
+function updateAll() {
+    const speed = Math.hypot(state.vx, state.vy);
+    const radius = Math.hypot(state.x, state.y);
+    const altitude = radius - EARTH;
+    const period = orbitalPeriod();
+
+    $("speed").textContent = speed.toFixed(3);
+    $("height").textContent = altitude.toFixed(1);
+    $("distance").textContent = distanceTravelled.toFixed(1);
+    $("fuelUsed").textContent = fuelConsumed.toFixed(2);
+
+    $("mathLive").innerHTML =
+        "Mission time = " + elapsed.toFixed(1) + " s<br>" +
+        "Velocity magnitude = " + speed.toFixed(4) + " km/s<br>" +
+        "Integrated distance = " + distanceTravelled.toFixed(3) + " km<br>" +
+        "Fuel integral = " + fuelConsumed.toFixed(3) + " kg";
+
+    $("orbitMath").innerHTML =
+        "Initial orbital radius = " +
+        (EARTH + config.altitude).toFixed(1) + " km<br>" +
+        "Circular velocity = " +
+        Math.sqrt(MU/(EARTH+config.altitude)).toFixed(4) +
+        " km/s<br>" +
+        "Circular period = " +
+        (period/60).toFixed(2) + " minutes";
+
+    $("fuelMath").innerHTML =
+        "F(t) = q × t<br>" +
+        "F(t) = " + config.fuel.toFixed(2) +
+        " × " + elapsed.toFixed(2) + "<br>" +
+        "Total consumption = " +
+        fuelConsumed.toFixed(3) + " kg";
+
+    const circular = Math.sqrt(MU/(EARTH+config.altitude));
+
+    $("insights").innerHTML =
+        "Initial velocity = " +
+        (circular*config.factor).toFixed(4) +
+        " km/s<br><br>" +
+        "Circular reference velocity = " +
+        circular.toFixed(4) +
+        " km/s<br><br>" +
+        "Velocity factor = " +
+        config.factor.toFixed(2) + "<br><br>" +
+        "Simulation time = " +
+        (elapsed/60).toFixed(2) + " minutes";
+}
+
+function drawEarth() {
+    const W = space.width;
+    const H = space.height;
+
+    ctx.clearRect(0,0,W,H);
+
+    const bg = ctx.createRadialGradient(
+        W/2,H/2,20,W/2,H/2,700
+    );
+
+    bg.addColorStop(0,"#101f3a");
+    bg.addColorStop(1,"#030611");
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0,0,W,H);
+
+    // Stars
+    for(let i=0;i<120;i++) {
+        const x = (i*193.7)%W;
+        const y = (i*97.3)%H;
+
+        ctx.fillStyle = i%5===0 ? "#7ccfff" : "#ffffff77";
+        ctx.fillRect(x,y,2,2);
+    }
+
+    const cx = W/2;
+    const cy = H/2;
+    const earthR = 135;
+
+    // Orbital path
+    const orbitalR = earthR *
+        (EARTH+config.altitude)/EARTH;
+
+    ctx.beginPath();
+    ctx.arc(cx,cy,orbitalR,0,Math.PI*2);
+    ctx.strokeStyle = "#54d9ff88";
+    ctx.setLineDash([8,9]);
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Earth atmosphere
+    const atmosphere = ctx.createRadialGradient(
+        cx,cy,earthR*.8,cx,cy,earthR*1.4
+    );
+
+    atmosphere.addColorStop(0,"#1686d055");
+    atmosphere.addColorStop(1,"#1686d000");
+
+    ctx.fillStyle = atmosphere;
+    ctx.beginPath();
+    ctx.arc(cx,cy,earthR*1.4,0,Math.PI*2);
+    ctx.fill();
+
+    // Earth
+    const earth = ctx.createRadialGradient(
+        cx-45,cy-55,10,cx,cy,earthR
+    );
+
+    earth.addColorStop(0,"#69d6ff");
+    earth.addColorStop(.35,"#1267ac");
+    earth.addColorStop(.75,"#10325e");
+    earth.addColorStop(1,"#061328");
+
+    ctx.fillStyle = earth;
+    ctx.beginPath();
+    ctx.arc(cx,cy,earthR,0,Math.PI*2);
+    ctx.fill();
+
+    // Stylized continents
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx,cy,earthR,0,Math.PI*2);
+    ctx.clip();
+
+    ctx.fillStyle = "#46a88b";
+
+    ctx.beginPath();
+    ctx.ellipse(cx-48,cy-25,38,65,.5,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.ellipse(cx+48,cy+30,47,29,-.5,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.restore();
+
+    // Spacecraft world coordinates
+    const scale = orbitalR/(EARTH+config.altitude);
+
+    const sx = cx + state.x*scale;
+    const sy = cy - state.y*scale;
+
+    // Trail
+    ctx.beginPath();
+
+    const points = history.slice(-500);
+
+    points.forEach((p,i) => {
+        const x = cx + p.x*scale;
+        const y = cy - p.y*scale;
+
+        if(i===0) ctx.moveTo(x,y);
+        else ctx.lineTo(x,y);
+    });
+
+    ctx.strokeStyle = "#f4c46a";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Spacecraft
+    ctx.save();
+    ctx.translate(sx,sy);
+    ctx.rotate(-Math.atan2(state.vy,state.vx));
+
+    ctx.fillStyle = "#f4c46a";
+    ctx.fillRect(-18,-8,36,16);
+
+    ctx.fillStyle = "#a9dfff";
+    ctx.fillRect(-48,-13,25,26);
+    ctx.fillRect(23,-13,25,26);
+
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(-48,-13,25,26);
+    ctx.strokeRect(23,-13,25,26);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(0,0,7,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.restore();
+
+    // HUD
+    ctx.fillStyle = "#f4c46a";
+    ctx.font = "bold 18px Arial";
+    ctx.fillText("ORBITAL MISSION / LIVE",25,35);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "15px Arial";
+    ctx.fillText("T+ " + elapsed.toFixed(1) + " SEC",25,62);
+
+    ctx.fillStyle = "#54f1ff";
+    ctx.fillText(
+        "ALTITUDE: " +
+        (Math.hypot(state.x,state.y)-EARTH).toFixed(1) +
+        " KM",25,H-30
+    );
+}
+
+// Store position for trajectory rendering
+const originalRecord = record;
+record = function() {
+    const radius = Math.hypot(state.x,state.y);
+
+    history.push({
+        t: elapsed,
+        speed: Math.hypot(state.vx,state.vy),
+        altitude: radius-EARTH,
+        distance: distanceTravelled,
+        x: state.x,
+        y: state.y
+    });
+
+    if(history.length > 1500) history.shift();
+};
+
+function graphValue(p) {
+    return p[graphMode];
+}
+
+function drawChart() {
+    const W = chart.width;
+    const H = chart.height;
+
+    g.clearRect(0,0,W,H);
+    g.fillStyle = "#060c18";
+    g.fillRect(0,0,W,H);
+
+    const data = history;
+
+    if(data.length < 2) return;
+
+    const left = 85;
+    const right = 35;
+    const top = 45;
+    const bottom = 65;
+
+    const minX = data[0].t;
+    const maxX = Math.max(elapsed,minX+1);
+
+    let minY = Math.min(...data.map(graphValue));
+    let maxY = Math.max(...data.map(graphValue));
+
+    if(maxY-minY < 0.001) maxY = minY+1;
+
+    const pad = (maxY-minY)*.12;
+    minY -= pad;
+    maxY += pad;
+
+    const X = t => left +
+        (t-minX)/(maxX-minX)*(W-left-right);
+
+    const Y = v => top +
+        (maxY-v)/(maxY-minY)*(H-top-bottom);
+
+    g.font = "14px Arial";
+
+    for(let i=0;i<=5;i++) {
+        const y = top+i*(H-top-bottom)/5;
+
+        g.strokeStyle = "#26344b";
+        g.beginPath();
+        g.moveTo(left,y);
+        g.lineTo(W-right,y);
+        g.stroke();
+
+        const value = maxY -
+            i*(maxY-minY)/5;
+
+        g.fillStyle = "#91a0b8";
+        g.textAlign = "right";
+        g.fillText(value.toFixed(2),left-10,y+5);
+    }
+
+    g.beginPath();
+
+    data.forEach((p,i) => {
+        const x = X(p.t);
+        const y = Y(graphValue(p));
+
+        if(i===0) g.moveTo(x,y);
+        else g.lineTo(x,y);
+    });
+
+    g.strokeStyle = "#39bfff";
+    g.lineWidth = 3;
+    g.stroke();
+
+    g.fillStyle = "#f4c46a";
+    g.font = "bold 17px Arial";
+    g.textAlign = "left";
+
+    const labels = {
+        speed: "Orbital Speed (km/s)",
+        altitude: "Altitude (km)",
+        distance: "Integrated Distance (km)"
+    };
+
+    g.fillText(labels[graphMode],20,25);
+
+    g.textAlign = "center";
+    g.fillStyle = "#91a0b8";
+    g.fillText("Mission Time (seconds)",W/2,H-15);
+}
+
+function animate(timestamp) {
+    const frame = previous ?
+        Math.min((timestamp-previous)/1000,.05) : 0;
+
+    previous = timestamp;
+
+    if(running) {
+        accumulator += frame*config.rate*60;
+
+        const dt = 2;
+
+        let count = 0;
+
+        while(accumulator >= dt && count < 20) {
+            integrate(dt);
+            accumulator -= dt;
+
+            if(Math.floor(elapsed/10) !==
+               Math.floor((elapsed-dt)/10)) {
+                record();
+            }
+
+            count++;
+        }
+
+        updateAll();
+        drawChart();
+    }
+
+    drawEarth();
+    requestAnimationFrame(animate);
+}
+
+// Controls
+document.querySelectorAll('input').forEach(input => {
+    input.addEventListener('input',configure);
+});
+
+$("pause").onclick = () => {
+    running = !running;
+    updateStatus();
+};
+
+$("reset").onclick = () => {
+    $("altitude").value = 500;
+    $("velocity").value = 1;
+    $("fuel").value = .5;
+    $("rate").value = 3;
+    configure();
+};
+
+$("demo").onclick = () => {
+    $("altitude").value = 800;
+    $("velocity").value = 1.05;
+    $("fuel").value = .8;
+    $("rate").value = 5;
+    configure();
+};
+
+document.querySelectorAll("[data-graph]").forEach(btn => {
+    btn.onclick = () => {
+        document.querySelectorAll("[data-graph]")
+            .forEach(b => b.classList.remove("active"));
+
+        btn.classList.add("active");
+
+        graphMode = btn.dataset.graph;
+
+        const descriptions = {
+            speed: "Orbital speed variation throughout the mission.",
+            altitude: "Spacecraft altitude variation throughout the mission.",
+            distance: "Cumulative distance obtained by numerical integration."
+        };
+
+        $("graphInfo").textContent = descriptions[graphMode];
+        drawChart();
+    };
+});
+
+// Start mission
+configure();
+requestAnimationFrame(animate);
+
+</script>
+</body>
+</html>
